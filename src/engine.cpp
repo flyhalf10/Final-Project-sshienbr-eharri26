@@ -64,3 +64,23 @@ void Engine::initShaders() {
     shapeShader.use();
     shapeShader.setMatrix4("projection", this->PROJECTION);
 }
+
+void Engine::initShapes() {
+    // TODO: Initialize shapes
+}
+
+void Engine::processInput() {
+    // TODO: Allow user to move flippers with arrow keys
+}
+
+void Engine::update() {
+    // TODO: Implement collision-based physics between the pinball board and ball
+}
+
+void Engine::render() {
+    // TODO: Draw and set uniforms of shapes in proper order
+}
+
+bool Engine::shouldClose() {
+    return glfwWindowShouldClose(window);
+}
