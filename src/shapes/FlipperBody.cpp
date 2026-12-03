@@ -3,7 +3,7 @@
 //
 
 #include "rect.h"
-#include "flipper_body.h"
+#include "FlipperBody.h"
 
 FlipperBody::FlipperBody(Shader & shader, vec2 pos, vec2 size, struct color color)
     : Shape(shader, pos, size, color) {
@@ -33,9 +33,9 @@ void FlipperBody::draw() const {
 
 void FlipperBody::initVectors() {
     this->vertices.insert(vertices.end(), {
-        -0.5f, 0.5f,   // Top left
+        -0.5f, 0.7f,   // Top left
         0.5f, 0.5f,   // Top right
-        -0.5f, -0.5f,  // Bottom left
+        -0.5f, -0.7f,  // Bottom left
         0.5f, -0.5f   // Bottom right
     });
 
@@ -50,7 +50,7 @@ float FlipperBody::getRight() const       { return pos.x + (size.x / 2); }
 float FlipperBody::getTop() const         { return pos.y + (size.y / 2); }
 float FlipperBody::getBottom() const      { return pos.y - (size.y / 2); }
 
-bool FlipperBody::isOverlapping(const FlipperBody &r1, const FlipperBody &r2) {
+bool FlipperBody::isOverlapping(const FlipperBody &r1, const Circle &r2) {
     // There are only two cases when rectangles are *not* overlapping:
     //    1. when one is to the left of the other
     //    2. when one is above the other
