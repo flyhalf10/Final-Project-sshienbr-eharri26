@@ -11,12 +11,13 @@
 #include "shape.h"
 #include "flipperBody.h"
 #include "../shader/shader.h"
+#include "flipper_body.h"
 #include <memory>
 using std::make_unique, std::unique_ptr;
 
 class Flipper {
 private:
-    // Each flipper contains a circle and a triangle
+    // Each flipper contains two circles and a quadrilateral "body"
     // Store the shapes in a vector and use polymorphism
     // to draw
     vector<unique_ptr<Shape>> shapes;
