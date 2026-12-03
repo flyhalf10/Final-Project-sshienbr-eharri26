@@ -15,7 +15,7 @@ using std::make_unique, std::unique_ptr;
 
 class Flipper {
 private:
-    // Each cloud contains 3 circles and 1 rectangle
+    // Each flipper contains a circle and a triangle
     // Store the shapes in a vector and use polymorphism
     // to draw
     vector<unique_ptr<Shape>> shapes;
@@ -31,9 +31,9 @@ public:
     // This will allow us to move the clouds left and right
     void moveXWithinBounds(int delta, const unsigned int width);
 
-    // Return true if r overlaps with the rectangle in the cloud
+    // Return true if r overlaps with the flipper
     // and false otherwise
-    bool isOverlapping(const Rect& r) const;
+    bool isOverlapping(const Shape& r) const;
 };
 
-#endif //INC_3D_GRAPHICS_FLIPPER_H
+#endif //RUNNER_CLOUD_H

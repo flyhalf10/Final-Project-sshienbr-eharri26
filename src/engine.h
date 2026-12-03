@@ -34,9 +34,9 @@ class Engine {
         /// @details Initialized in initShaders()
         unique_ptr<ShaderManager> shaderManager;
 
-        unique_ptr<flipper> leftFlipper;
-        unique_ptr<flipper> rightFlipper;
-        unique_ptr<circle> ball;
+        unique_ptr<Flipper> leftFlipper;
+        unique_ptr<Flipper> rightFlipper;
+        unique_ptr<Circle> ball;
 
         Shader shapeShader;
 
