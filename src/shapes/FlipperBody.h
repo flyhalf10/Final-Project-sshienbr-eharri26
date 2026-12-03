@@ -41,7 +41,7 @@ public:
 
     static bool isOverlapping(const FlipperBody& r1, const FlipperBody& r2);
     bool isOverlapping(const FlipperBody& other) const;
-    bool isOverlapping(const FlipperBody& other) const override;
+    bool isOverlapping(const Shape& other) const override;
 };
 
 

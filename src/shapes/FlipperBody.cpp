@@ -50,7 +50,7 @@ float FlipperBody::getRight() const       { return pos.x + (size.x / 2); }
 float FlipperBody::getTop() const         { return pos.y + (size.y / 2); }
 float FlipperBody::getBottom() const      { return pos.y - (size.y / 2); }
 
-bool FlipperBody::isOverlapping(const FlipperBody &r1, const Circle &r2) {
+bool FlipperBody::isOverlapping(const FlipperBody &r1, const FlipperBody &r2) {
     // There are only two cases when rectangles are *not* overlapping:
     //    1. when one is to the left of the other
     //    2. when one is above the other

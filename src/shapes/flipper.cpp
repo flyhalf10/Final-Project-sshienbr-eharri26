@@ -28,7 +28,7 @@ void Flipper::moveXWithinBounds(int delta, const unsigned int width) {
     }
 }
 
-bool Flipper::isOverlapping(const Rect& r) const {
-    return r.isOverlapping(*shapes[3]);
-}
+// bool Flipper::isOverlapping(const Rect& r) const {
+//     return r.isOverlapping(*shapes[3]);
+// }
 

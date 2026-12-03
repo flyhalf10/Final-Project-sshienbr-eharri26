@@ -9,9 +9,8 @@
 #include "circle.h"
 #include "rect.h"
 #include "shape.h"
-#include "flipperBody.h"
+#include "FlipperBody.h"
 #include "../shader/shader.h"
-#include "flipper_body.h"
 #include <memory>
 using std::make_unique, std::unique_ptr;
 
@@ -35,7 +34,8 @@ public:
 
     // Return true if r overlaps with the flipper
     // and false otherwise
-    bool isOverlapping(const Shape& r) const;
+    // bool isOverlapping(const Shape& r) const;
 };
 
-#endif //RUNNER_CLOUD_H
+#endif INC_3D_GRAPHICS_FLIPPER_H
+
