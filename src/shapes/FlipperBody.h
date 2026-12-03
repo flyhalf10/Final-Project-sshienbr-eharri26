@@ -39,8 +39,6 @@ public:
     float getTop() const override;
     float getBottom() const override;
 
-    static bool isOverlapping(const FlipperBody& r1, const FlipperBody& r2);
-    bool isOverlapping(const FlipperBody& other) const;
     bool isOverlapping(const Shape& other) const override;
 };
 

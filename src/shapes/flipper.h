@@ -26,15 +26,15 @@ public:
     Flipper();
     Flipper(Shader& shader, vec2 pos);
 
-    // Draw the cloud
+    // Draw the Flipper
     void setUniformsAndDraw() const;
 
-    // This will allow us to move the clouds left and right
-    void moveXWithinBounds(int delta, const unsigned int width);
+    // This will allow us to rotate the flippers
+    void rotateWithinBounds(int delta, const unsigned int width);
 
-    // Return true if r overlaps with the flipper
+    // Return true if ball overlaps with the flipper
     // and false otherwise
-    // bool isOverlapping(const Shape& r) const;
+    bool isOverlapping(const Shape& c) const;
 };
 
 #endif INC_3D_GRAPHICS_FLIPPER_H

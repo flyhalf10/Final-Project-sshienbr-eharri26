@@ -51,5 +51,11 @@ bool Circle::isOverlapping(const Circle &c) const {
 }
 
 bool Circle::isOverlapping(const Shape& other) const {
-    return false; // placeholder value
+    if (other.getRight() < this->getLeft() ||
+        other.getLeft() > this->getRight() ||
+        other.getBottom() < this->getTop() ||
+        other.getTop() > this->getBottom()) {
+        return false;
+    }
+    return true;
 }
