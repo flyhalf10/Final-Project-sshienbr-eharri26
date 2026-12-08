@@ -87,6 +87,7 @@ void Engine::render() {
     glfwSwapBuffers(window);
 
     // TODO: Draw and set uniforms of shapes in proper order
+    leftFlipper->setUniformsAndDraw();
 }
 
 bool Engine::shouldClose() {

@@ -2,7 +2,7 @@
 // Created by ethan on 12/8/2026.
 //
 
-#include "flipperRight.h"
+#include "FlipperRight.h"
 
 FlipperRight::FlipperRight() {};
 
