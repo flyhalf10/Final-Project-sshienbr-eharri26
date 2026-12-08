@@ -115,6 +115,8 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
         main.cpp
         src/shapes/flipperBodyRight.cpp
         src/shapes/flipperBodyRight.h
+        src/shapes/flipperRight.cpp
+        src/shapes/flipperRight.h
 )
 # Include libraries
 target_link_libraries(${PROJECT_NAME} glfw glm)
