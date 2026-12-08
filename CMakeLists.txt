@@ -99,10 +99,9 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
         ${VENDORS_SOURCES}
         src/shader/shaderManager.cpp
         src/shader/shaderManager.h
-        src/util/color.h
         src/util/debug.h
-        src/shapes/flipper.cpp
-        src/shapes/flipper.h
+        src/shapes/flipperLeft.cpp
+        src/shapes/flipperLeft.h
         src/shapes/shape.cpp
         src/shapes/shape.h
         src/shapes/circle.cpp
@@ -111,8 +110,8 @@ add_executable(${PROJECT_NAME} ${PROJECT_SOURCES} ${PROJECT_HEADERS}
         src/shapes/rect.h
         src/shapes/triangle.cpp
         src/shapes/triangle.h
-        src/shapes/FlipperBody.cpp
-        src/shapes/FlipperBody.h
+        src/shapes/FlipperBodyLeft.cpp
+        src/shapes/FlipperBodyLeft.h
         main.cpp
 )
 # Include libraries
