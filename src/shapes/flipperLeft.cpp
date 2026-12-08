@@ -8,8 +8,8 @@ FlipperLeft::FlipperLeft() {};
 
 FlipperLeft::FlipperLeft(Shader& shader, vec2 pos) {
     shapes.push_back(make_unique<FlipperBodyLeft>(shader, pos, vec2(100, 20), color(1, 1, 1, 1)));
-    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x - 40, pos.y), vec2(6, 6), vec2(-1, 0), color(1, 1, 1, 1)));
-    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x + 45, pos.y), vec2(4.5, 4.5), vec2(-1, 0), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x - 45, pos.y), vec2(6, 6), vec2(-1, 0), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x + 50, pos.y), vec2(4.5, 4.5), vec2(-1, 0), color(1, 1, 1, 1)));
 }
 
 void FlipperLeft::setUniformsAndDraw() const {

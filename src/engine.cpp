@@ -66,7 +66,7 @@ void Engine::initShaders() {
 
 void Engine::initShapes() {
     leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
-    // rightFlipper = make_unique<flipperRight>(shapeShader, vec2(-200, -500));
+    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
 
 
     // TODO: Initialize shapes
@@ -102,6 +102,7 @@ void Engine::render() {
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
+    rightFlipper->setUniformsAndDraw();
     glfwSwapBuffers(window);
 
 }
