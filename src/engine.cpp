@@ -65,10 +65,8 @@ void Engine::initShaders() {
 }
 
 void Engine::initShapes() {
-    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 500));
+    // leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 500));
     // rightFlipper = make_unique<flipperRight>(shapeShader, vec2(-200, -500));
-
-
     // TODO: Initialize shapes
 }
 
@@ -81,6 +79,13 @@ void Engine::update() {
 }
 
 void Engine::render() {
+    glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    leftFlipper->setUniformsAndDraw();
+
+    glfwSwapBuffers(window);
+
     // TODO: Draw and set uniforms of shapes in proper order
 }
 
