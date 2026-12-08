@@ -8,7 +8,7 @@
 #include "circle.h"
 #include "rect.h"
 #include "shape.h"
-#include "FlipperBodyLeft.h"
+#include "FlipperBodyRight.h"
 #include "../shader/shader.h"
 #include <memory>
 using std::make_unique, std::unique_ptr;

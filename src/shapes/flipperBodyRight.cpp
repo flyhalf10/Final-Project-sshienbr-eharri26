@@ -5,7 +5,7 @@
 #include "flipperBodyRight.h"
 #include "rect.h"
 
-flipperBodyRight::flipperBodyRight(Shader & shader, vec2 pos, vec2 size, struct color color)
+FlipperBodyRight::FlipperBodyRight(Shader & shader, vec2 pos, vec2 size, struct color color)
     : Shape(shader, pos, size, color) {
     initVectors();
     initVAO();
@@ -13,25 +13,25 @@ flipperBodyRight::flipperBodyRight(Shader & shader, vec2 pos, vec2 size, struct 
     initEBO();
 }
 
-flipperBodyRight::flipperBodyRight(Rect const& other) : Shape(other) {
+FlipperBodyRight::FlipperBodyRight(Rect const& other) : Shape(other) {
     initVectors();
     initVAO();
     initVBO();
     initEBO();
 }
 
-flipperBodyRight::~flipperBodyRight() {
+FlipperBodyRight::~FlipperBodyRight() {
     glDeleteVertexArrays(1, &VAO);
     glDeleteBuffers(1, &VBO);
 }
 
-void flipperBodyRight::draw() const {
+void FlipperBodyRight::draw() const {
     glBindVertexArray(VAO);
     glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 
-void flipperBodyRight::initVectors() {
+void FlipperBodyRight::initVectors() {
     this->vertices.insert(vertices.end(), {
         -0.5f, 0.5f,   // Top left
         0.5f, 0.7f,   // Top right
@@ -45,12 +45,12 @@ void flipperBodyRight::initVectors() {
     });
 }
 // Overridden Getters from Shape
-float flipperBodyRight::getLeft() const        { return pos.x - (size.x / 2); }
-float flipperBodyRight::getRight() const       { return pos.x + (size.x / 2); }
-float flipperBodyRight::getTop() const         { return pos.y + (size.y / 2); }
-float flipperBodyRight::getBottom() const      { return pos.y - (size.y / 2); }
+float FlipperBodyRight::getLeft() const        { return pos.x - (size.x / 2); }
+float FlipperBodyRight::getRight() const       { return pos.x + (size.x / 2); }
+float FlipperBodyRight::getTop() const         { return pos.y + (size.y / 2); }
+float FlipperBodyRight::getBottom() const      { return pos.y - (size.y / 2); }
 
-bool flipperBodyRight::isOverlapping(const Shape &other) const {
+bool FlipperBodyRight::isOverlapping(const Shape &other) const {
     if (other.getRight() < this->getLeft() ||
         other.getBottom() > this->getTop() ||
         other.getLeft() > this->getRight() ||
