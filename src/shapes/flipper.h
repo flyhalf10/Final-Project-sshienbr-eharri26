@@ -2,9 +2,8 @@
 // Created by ethan on 12/2/2026.
 //
 
-#ifndef INC_3D_GRAPHICS_FLIPPER_H
-#define INC_3D_GRAPHICS_FLIPPER_H
-
+#ifndef FINAL_PROJECT_FLIPPER_H
+#define FINAL_PROJECT_FLIPPER_H
 
 #include "circle.h"
 #include "rect.h"
@@ -37,5 +36,5 @@ public:
     bool isOverlapping(const Shape& c) const;
 };
 
-#endif INC_3D_GRAPHICS_FLIPPER_H
+#endif FINAL_PROJECT_FLIPPER_H
 
