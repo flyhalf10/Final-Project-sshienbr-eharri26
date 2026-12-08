@@ -77,12 +77,20 @@ void Engine::processInput() {
 }
 
 void Engine::update() {
+    // Calculate delta time
+    float currentFrame = glfwGetTime();
+    deltaTime = currentFrame - lastFrame;
+    lastFrame = currentFrame;
     // TODO: Implement collision-based physics between the pinball board and ball
 }
 
 void Engine::render() {
     // TODO: Draw and set uniforms of shapes in proper order
+    glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
+    glfwSwapBuffers(window);
+
 }
 
 bool Engine::shouldClose() {
