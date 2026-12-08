@@ -22,8 +22,8 @@ private:
 
 public:
     // Constructors
-    flipperRight();
-    flipperRight(Shader& shader, vec2 pos);
+    FlipperRight();
+    FlipperRight(Shader& shader, vec2 pos);
 
     // Draw the Flipper
     void setUniformsAndDraw() const;

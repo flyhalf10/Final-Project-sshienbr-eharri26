@@ -11,6 +11,7 @@
 #include "shapes/shape.h"
 #include "shapes/circle.h"
 #include "shapes/flipperLeft.h"
+#include "shapes/flipperRight.h"
 
 using std::vector, std::unique_ptr, std::make_unique, glm::ortho, glm::mat4, glm::vec3, glm::vec4;
 
@@ -35,7 +36,7 @@ class Engine {
         unique_ptr<ShaderManager> shaderManager;
 
         unique_ptr<FlipperLeft> leftFlipper;
-        unique_ptr<FlipperLeft> rightFlipper;
+        unique_ptr<FlipperRight> rightFlipper;
         unique_ptr<Circle> ball;
 
         Shader shapeShader;

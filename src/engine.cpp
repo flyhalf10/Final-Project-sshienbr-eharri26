@@ -82,6 +82,7 @@ void Engine::update() {
 
 void Engine::render() {
     // TODO: Draw and set uniforms of shapes in proper order
+    leftFlipper->setUniformsAndDraw();
 }
 
 bool Engine::shouldClose() {
