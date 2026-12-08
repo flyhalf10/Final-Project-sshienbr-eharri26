@@ -1,5 +1,4 @@
 #include "engine.h"
-#include "util/color.h"
 #include <iostream>
 
 const color skyBlue(77/255.0, 213/255.0, 240/255.0);

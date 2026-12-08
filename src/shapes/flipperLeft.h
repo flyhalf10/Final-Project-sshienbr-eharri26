@@ -9,12 +9,12 @@
 #include "circle.h"
 #include "rect.h"
 #include "shape.h"
-#include "FlipperBody.h"
+#include "FlipperBodyLeft.h"
 #include "../shader/shader.h"
 #include <memory>
 using std::make_unique, std::unique_ptr;
 
-class Flipper {
+class FlipperLeft {
 private:
     // Each flipper contains two circles and a quadrilateral "body"
     // Store the shapes in a vector and use polymorphism
@@ -23,8 +23,8 @@ private:
 
 public:
     // Constructors
-    Flipper();
-    Flipper(Shader& shader, vec2 pos);
+    FlipperLeft();
+    FlipperLeft(Shader& shader, vec2 pos);
 
     // Draw the Flipper
     void setUniformsAndDraw() const;

@@ -2,24 +2,24 @@
 // Created by ethan on 12/2/2026.
 //
 
-#include "flipper.h"
+#include "flipperLeft.h"
 
-Flipper::Flipper() {};
+FlipperLeft::FlipperLeft() {};
 
-Flipper::Flipper(Shader& shader, vec2 pos) {
+FlipperLeft::FlipperLeft(Shader& shader, vec2 pos) {
     shapes.push_back(make_unique<Circle>(shader, vec2(pos.x - 10, pos.y + 5), vec2(5, 5), vec2(-1, 0), color(1, 1, 1, 1)));
     shapes.push_back(make_unique<Circle>(shader, vec2(pos.x + 10, pos.y + 5), vec2(5, 5), vec2(-1, 0), color(1, 1, 1, 1)));
-    shapes.push_back(make_unique<FlipperBody>(shader, pos, vec2(15, 15), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<FlipperBodyLeft>(shader, pos, vec2(15, 15), color(1, 1, 1, 1)));
 }
 
-void Flipper::setUniformsAndDraw() const {
+void FlipperLeft::setUniformsAndDraw() const {
     for (const unique_ptr<Shape>& s : shapes) {
         s->setUniforms();
         s->draw();
     }
 }
 
-void Flipper::rotateWithinBounds(int delta, const unsigned int width) {
+void FlipperLeft::rotateWithinBounds(int delta, const unsigned int width) {
     for (const unique_ptr<Shape> &s: shapes) {
         s->moveX(delta);
         if (s->getPosX() < -20) {
@@ -28,7 +28,7 @@ void Flipper::rotateWithinBounds(int delta, const unsigned int width) {
     }
 }
 
-bool Flipper::isOverlapping(const Shape& c) const {
+bool FlipperLeft::isOverlapping(const Shape& c) const {
     bool overlap = false;
     for (const unique_ptr<Shape>& s : shapes) {
         if (s->isOverlapping(c)) {

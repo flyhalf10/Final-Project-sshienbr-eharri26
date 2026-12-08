@@ -13,7 +13,7 @@
 using glm::vec2, glm::vec3;
 
 
-class FlipperBody : public Shape {
+class FlipperBodyLeft : public Shape {
 private:
     /// @brief Initializes the vertices and indices of the square
     void initVectors() override;
@@ -24,12 +24,12 @@ public:
     /// @param pos The position of the square
     /// @param size The size of the square
     /// @param color The color of the square
-    FlipperBody(Shader & shader, vec2 pos, vec2 size, struct color color);
+    FlipperBodyLeft(Shader & shader, vec2 pos, vec2 size, struct color color);
 
-    FlipperBody(Rect const& other);
+    FlipperBodyLeft(Rect const& other);
 
     /// @brief Destroy the Square object and delete it's VAO and VBO
-    ~FlipperBody();
+    ~FlipperBodyLeft();
 
     /// @brief Binds the VAO and calls the virtual draw function
     void draw() const override;
