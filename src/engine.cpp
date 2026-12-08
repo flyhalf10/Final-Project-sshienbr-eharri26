@@ -66,7 +66,9 @@ void Engine::initShaders() {
 
 void Engine::initShapes() {
     leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 500));
-    //rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(300, 400));
+    // rightFlipper = make_unique<flipperRight>(shapeShader, vec2(-200, -500));
+
+
     // TODO: Initialize shapes
 }
 
@@ -75,17 +77,20 @@ void Engine::processInput() {
 }
 
 void Engine::update() {
+    // Calculate delta time
+    float currentFrame = glfwGetTime();
+    deltaTime = currentFrame - lastFrame;
+    lastFrame = currentFrame;
     // TODO: Implement collision-based physics between the pinball board and ball
 }
 
 void Engine::render() {
+    // TODO: Draw and set uniforms of shapes in proper order
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
-
     leftFlipper->setUniformsAndDraw();
-    //rightFlipper->setUniformsAndDraw();
-
     glfwSwapBuffers(window);
+
 }
 
 bool Engine::shouldClose() {
