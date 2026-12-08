@@ -13,7 +13,7 @@
 #include <memory>
 using std::make_unique, std::unique_ptr;
 
-class flipperRight {
+class FlipperRight {
 private:
     // Each flipper contains two circles and a quadrilateral "body"
     // Store the shapes in a vector and use polymorphism
