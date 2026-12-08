@@ -37,4 +37,3 @@ public:
 };
 
 #endif FINAL_PROJECT_FLIPPER_H
-

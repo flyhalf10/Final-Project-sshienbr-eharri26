@@ -65,6 +65,9 @@ void Engine::initShaders() {
 }
 
 void Engine::initShapes() {
+    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 500));
+    // rightFlipper = make_unique<flipperRight>(shapeShader, vec2(-200, -500));
+
 
     // TODO: Initialize shapes
 }
