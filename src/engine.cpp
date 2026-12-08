@@ -87,6 +87,20 @@ void Engine::processInput() {
     // Close window if escape key is pressed
     if (keys[GLFW_KEY_ESCAPE])
         glfwSetWindowShouldClose(window, true);
+
+    bool leftFlipped = glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS;
+    bool rightFlipped = glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS;
+
+    if (keys[GLFW_KEY_LEFT]) {
+        //TODO
+    }
+
+    if (keys[GLFW_KEY_RIGHT]) {
+        //TODO
+    }
+
+    leftFlippedLastFrame = leftFlipped;
+    rightFlippedLastFrame = rightFlipped;
 }
 
 void Engine::update() {

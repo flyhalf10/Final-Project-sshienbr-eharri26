@@ -41,6 +41,9 @@ class Engine {
 
         Shader shapeShader;
 
+        bool leftFlippedLastFrame = false;
+        bool rightFlippedLastFrame = false;
+
 
         double MouseX, MouseY;
 
