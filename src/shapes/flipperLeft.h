@@ -34,6 +34,11 @@ public:
     // Return true if ball overlaps with the flipper
     // and false otherwise
     bool isOverlapping(const Shape& c) const;
+
+    const std::vector<std::unique_ptr<Shape>>& getShapes() const {
+        return shapes;
+    }
+
 };
 
 #endif FINAL_PROJECT_FLIPPER_H
