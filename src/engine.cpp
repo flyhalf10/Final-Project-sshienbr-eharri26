@@ -67,10 +67,45 @@ void Engine::initShaders() {
 void Engine::initShapes() {
     leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
-    ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
+    // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
+    float radius = 3;
+    vec2 velocity(10, -60);
+    // get 3 random floats between 0 and 1 for RGB
+    ball = make_unique<Circle>(shapeShader, vec2(width/2, height/2), radius, vec2(10,10), purple);
+    ball->setVelocity(velocity);
 
 
     // TODO: Initialize shapes
+}
+
+
+void Engine::checkBounds(unique_ptr<Circle> &bubble) const {
+    vec2 position = ball->getPos();
+    vec2 velocity = ball->getVelocity();
+    float ballRadius = ball->getRadius();
+
+    position += velocity * deltaTime;
+
+    // If any bubble hits the edges of the screen, bounce it in the other direction
+    if (position.x - ballRadius <= 0) {
+        position.x = ballRadius;
+        velocity.x = -velocity.x;
+    }
+    if (position.x + ballRadius >= width) {
+        position.x = width - ballRadius;
+        velocity.x = -velocity.x;
+    }
+    if (position.y - ballRadius <= 0) {
+        position.y = ballRadius;
+        velocity.y = -velocity.y;
+    }
+    if (position.y + ballRadius >= height) {
+        position.y = height - ballRadius;
+        velocity.y = -velocity.y;
+    }
+
+    ball->setPos(position);
+    ball->setVelocity(velocity);
 }
 
 void Engine::processInput() {
@@ -117,6 +152,11 @@ void Engine::update() {
     float currentFrame = glfwGetTime();
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
+
+
+    checkBounds(ball);
+
+    ball->move(ball->getVelocity() * deltaTime);
     // TODO: Implement collision-based physics between the pinball board and ball
 }
 

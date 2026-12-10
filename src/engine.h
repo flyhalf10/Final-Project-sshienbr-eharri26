@@ -66,6 +66,8 @@ class Engine {
         /// @brief Initializes the shapes to be rendered.
         void initShapes();
 
+        void checkBounds(unique_ptr<Circle> &bubble) const;
+
         /// @brief Processes input from the user.
         /// @details (e.g. keyboard input, mouse input, etc.)
         void processInput();
