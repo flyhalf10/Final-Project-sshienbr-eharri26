@@ -67,13 +67,13 @@ void Engine::initShaders() {
 void Engine::initShapes() {
     leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
+    ball = make_unique<Circle>(shapeShader, vec2(400, 500), 5.0f, purple);
 
 
     // TODO: Initialize shapes
 }
 
 void Engine::processInput() {
-    // TODO: Allow user to move flippers with arrow keys
     glfwPollEvents();
 
     // Set keys to true if pressed, false if released
@@ -126,6 +126,8 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
     rightFlipper->setUniformsAndDraw();
+    ball->setUniforms();
+    ball->draw();
     glfwSwapBuffers(window);
 
 }
