@@ -72,6 +72,9 @@ public:
     /// @details This function is called in Engine's update function to check if any two circles are overlapping.
     bool isOverlapping(const Circle &c) const;
     bool isOverlapping(const Shape& other) const;
+
+    void bounce(Circle &other);
+
 };
 
 
