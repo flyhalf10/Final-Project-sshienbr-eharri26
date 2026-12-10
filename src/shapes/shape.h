@@ -84,8 +84,11 @@ class Shape {
         // Size Functions
         vec2 getSize() const;
 
+
         // Velocity Functions
         vec2 getVelocity() const;
+        void setVelocity(vec2 velocity);
+
 
         // Change Functions (add/sub to current value)
         void changePos(vec2 deltaPos);

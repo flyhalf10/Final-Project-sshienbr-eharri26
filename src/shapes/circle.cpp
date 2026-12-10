@@ -59,3 +59,32 @@ bool Circle::isOverlapping(const Shape& other) const {
     }
     return true;
 }
+
+
+void Circle::bounce(Circle &other) {
+    glm::vec2 delta = other.getPos() - this->getPos();
+    float distance = glm::length(delta);
+    float overlap = 0.5f * (this->getRadius() + other.getRadius() - distance);
+
+    // Check if circles are overlapping
+    if (overlap > 0) {
+        // Adjust positions based on radius (as a proxy for mass)
+        float thisMass = this->getRadius() * this->getRadius() * M_PI;
+        float otherMass = other.getRadius() * other.getRadius() * M_PI;
+        float totalMass = thisMass + otherMass;
+
+        this->setPos(this->getPos() - overlap * (thisMass / totalMass) * delta / distance);
+        other.setPos(other.getPos() + overlap * (otherMass / totalMass) * delta / distance);
+
+        // Velocity calculations for elastic collision
+        glm::vec2 thisVelocity = this->getVelocity();
+        glm::vec2 otherVelocity = other.getVelocity();
+        glm::vec2 velocityDifference = thisVelocity - otherVelocity;
+
+        float dotProduct = glm::dot(velocityDifference, delta) / (distance * distance);
+        glm::vec2 collisionNormal = dotProduct * delta;
+
+        this->setVelocity(thisVelocity - (2 * otherMass / totalMass) * collisionNormal);
+        other.setVelocity(otherVelocity + (2 * thisMass / totalMass) * collisionNormal);
+    }
+}
