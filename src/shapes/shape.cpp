@@ -87,6 +87,8 @@ vec2 Shape::getPos() const      { return pos; }
 float Shape::getPosX() const    { return pos.x; }
 float Shape::getPosY() const    { return pos.y; }
 vec2 Shape::getSize() const     { return size; }
+vec2 Shape::getVelocity() const { return velocity; }
+void Shape::setVelocity(vec2 v) { this->velocity = v;}
 vec3 Shape::getColor3() const   { return {fill.red, fill.green, fill.blue}; }
 vec4 Shape::getColor4() const   { return fill.vec; }
 float Shape::getRed() const     { return fill.red; }
