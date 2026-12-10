@@ -74,7 +74,6 @@ void Engine::initShapes() {
 }
 
 void Engine::processInput() {
-    // TODO: Allow user to move flippers with arrow keys
     glfwPollEvents();
 
     // Set keys to true if pressed, false if released
