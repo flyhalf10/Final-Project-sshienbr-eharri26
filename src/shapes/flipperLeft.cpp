@@ -30,7 +30,7 @@ void FlipperLeft::rotate(float delta) {
     }
 }
 
-bool FlipperLeft::isOverlapping(const Shape& c) const {
+bool FlipperLeft::isOverlapping(const Circle& c) const {
     bool overlap = false;
     for (const unique_ptr<Shape>& s : shapes) {
         if (s->isOverlapping(c)) {

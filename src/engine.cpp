@@ -69,11 +69,10 @@ void Engine::initShapes() {
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
     // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
     float radius = 3;
-    vec2 velocity(10, -60);
+    vec2 velocity(0, -60);
     // get 3 random floats between 0 and 1 for RGB
-    ball = make_unique<Circle>(shapeShader, vec2(width/2, height/2), radius, vec2(10,10), purple);
+    ball = make_unique<Circle>(shapeShader, vec2(width/2 - 200, height/2), radius, vec2(10,10), purple);
     ball->setVelocity(velocity);
-
 
     // TODO: Initialize shapes
 }
@@ -153,6 +152,17 @@ void Engine::update() {
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
+    if (leftFlipper->isOverlapping(*ball)) {
+            vec2 velocity = ball->getVelocity();
+            velocity.y = -velocity.y;
+            ball->setVelocity(velocity);
+    }
+
+    if (rightFlipper->isOverlapping(*ball)) {
+        vec2 velocity = ball->getVelocity();
+        velocity.y = -velocity.y;
+        ball->setVelocity(velocity);
+    }
 
     checkBounds(ball);
 
