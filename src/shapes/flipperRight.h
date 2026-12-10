@@ -29,7 +29,7 @@ public:
     void setUniformsAndDraw() const;
 
     // This will allow us to rotate the flippers
-    void rotateWithinBounds(int delta, const unsigned int width);
+    void rotate(int delta);
 
     // Return true if ball overlaps with the flipper
     // and false otherwise

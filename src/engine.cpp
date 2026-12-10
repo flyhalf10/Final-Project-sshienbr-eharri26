@@ -91,12 +91,21 @@ void Engine::processInput() {
     bool leftFlipped = glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS;
     bool rightFlipped = glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS;
 
+
     if (keys[GLFW_KEY_LEFT]) {
-        //TODO
+            leftFlipper->rotate(30.0f);
+    }
+
+    if (leftFlippedLastFrame && glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_RELEASE) {
+        leftFlipper->rotate(0.0f);
     }
 
     if (keys[GLFW_KEY_RIGHT]) {
-        //TODO
+        rightFlipper->rotate(-30.0f);
+    }
+
+    if (rightFlippedLastFrame && glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_RELEASE) {
+        rightFlipper->rotate(0.0f);
     }
 
     leftFlippedLastFrame = leftFlipped;
