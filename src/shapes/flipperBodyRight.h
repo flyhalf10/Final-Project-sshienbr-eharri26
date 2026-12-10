@@ -13,7 +13,7 @@
 #include "rect.h"
 using glm::vec2, glm::vec3;
 
-class flipperBodyRight : public Shape {
+class FlipperBodyRight : public Shape {
 private:
     /// @brief Initializes the vertices and indices of the flipperBody
     void initVectors() override;
@@ -24,12 +24,12 @@ public:
     /// @param pos The position of the flipperBody
     /// @param size The size of the flipperBody
     /// @param color The color of the flipperBody
-    flipperBodyRight(Shader & shader, vec2 pos, vec2 size, struct color color);
+    FlipperBodyRight(Shader & shader, vec2 pos, vec2 size, struct color color);
 
-    flipperBodyRight(Rect const& other);
+    FlipperBodyRight(Rect const& other);
 
     /// @brief Destroy the FlipperBody object and delete it's VAO and VBO
-    ~flipperBodyRight();
+    ~FlipperBodyRight();
 
     /// @brief Binds the VAO and calls the virtual draw function
     void draw() const override;

@@ -34,10 +34,10 @@ void FlipperBodyLeft::draw() const {
 
 void FlipperBodyLeft::initVectors() {
     this->vertices.insert(vertices.end(), {
-        -0.5f, 0.7f,   // Top left
+        -0.5f, 0.8f,   // Top left
         0.5f, 0.5f,   // Top right
-        -0.5f, -0.7f,  // Bottom left
-        0.5f, -0.5f   // Bottom right
+        -0.5f, -0.5f,  // Bottom left
+        0.5f, -0.8f   // Bottom right
     });
 
     this->indices.insert(indices.end(), {

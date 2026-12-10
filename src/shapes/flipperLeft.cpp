@@ -7,9 +7,9 @@
 FlipperLeft::FlipperLeft() {};
 
 FlipperLeft::FlipperLeft(Shader& shader, vec2 pos) {
-    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x - 10, pos.y + 5), vec2(5, 5), vec2(-1, 0), color(1, 1, 1, 1)));
-    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x + 10, pos.y + 5), vec2(5, 5), vec2(-1, 0), color(1, 1, 1, 1)));
-    shapes.push_back(make_unique<FlipperBodyLeft>(shader, pos, vec2(15, 15), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<FlipperBodyLeft>(shader, pos, vec2(100, 20), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x - 45, pos.y + 4), vec2(6, 6), vec2(-1, 0), color(1, 1, 1, 1)));
+    shapes.push_back(make_unique<Circle>(shader, vec2(pos.x + 50, pos.y - 3), vec2(5, 5), vec2(-1, 0), color(1, 1, 1, 1)));
 }
 
 void FlipperLeft::setUniformsAndDraw() const {
@@ -19,12 +19,14 @@ void FlipperLeft::setUniformsAndDraw() const {
     }
 }
 
-void FlipperLeft::rotateWithinBounds(int delta, const unsigned int width) {
-    for (const unique_ptr<Shape> &s: shapes) {
-        s->moveX(delta);
-        if (s->getPosX() < -20) {
-            s->setPosX(width + 20);
-        }
+void FlipperLeft::rotate(float delta) {
+    vec2 pivotPoint(shapes[1]->getPosX(), shapes[1]->getPosY());
+
+    for (auto& s : shapes) {
+        s->setPivot(pivotPoint);
+        s->setRotation(delta);
+        s->setUniforms();
+        s->draw();
     }
 }
 

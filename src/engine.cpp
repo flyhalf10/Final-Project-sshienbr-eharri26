@@ -65,8 +65,8 @@ void Engine::initShaders() {
 }
 
 void Engine::initShapes() {
-    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 500));
-    // rightFlipper = make_unique<flipperRight>(shapeShader, vec2(-200, -500));
+    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
+    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
 
 
     // TODO: Initialize shapes
@@ -87,6 +87,29 @@ void Engine::processInput() {
     // Close window if escape key is pressed
     if (keys[GLFW_KEY_ESCAPE])
         glfwSetWindowShouldClose(window, true);
+
+    bool leftFlipped = glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS;
+    bool rightFlipped = glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS;
+
+
+    if (keys[GLFW_KEY_LEFT]) {
+            leftFlipper->rotate(30.0f);
+    }
+
+    if (leftFlippedLastFrame && glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_RELEASE) {
+        leftFlipper->rotate(0.0f);
+    }
+
+    if (keys[GLFW_KEY_RIGHT]) {
+        rightFlipper->rotate(-30.0f);
+    }
+
+    if (rightFlippedLastFrame && glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_RELEASE) {
+        rightFlipper->rotate(0.0f);
+    }
+
+    leftFlippedLastFrame = leftFlipped;
+    rightFlippedLastFrame = rightFlipped;
 }
 
 void Engine::update() {
@@ -102,6 +125,7 @@ void Engine::render() {
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
+    rightFlipper->setUniformsAndDraw();
     glfwSwapBuffers(window);
 
 }

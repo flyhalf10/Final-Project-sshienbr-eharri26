@@ -92,6 +92,11 @@ class Shape {
         void changeWidth(float deltaWidth);
         void changeHeight(float deltaHeight);
 
+        // Rotation functions
+        void setRotation(float degrees) { rotation = degrees; }
+        float getRotation() const { return rotation; }
+        void setPivot(vec2 p) { pivot = p; }
+
         // --------------------------------------------------------
         // Setters
         // --------------------------------------------------------
@@ -160,6 +165,9 @@ protected:
 
         /// @brief The indices of the shape
         vector<unsigned int> indices;
+
+        float rotation = 0.0f;
+        vec2 pivot = vec2(0.0f, 0.0f);
 
         virtual void initVectors() = 0;
 

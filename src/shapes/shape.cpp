@@ -41,6 +41,13 @@ void Shape::setUniforms() const {
 
     // Define the model matrix for the shape as a 4x4 identity matrix
     mat4 model = mat4(1.0f);
+
+    // Apply pivot rotation if rotation != 0
+    if (rotation != 0.0f) {
+        model = translate(model, vec3(pivot.x, pivot.y, 0.0f));
+        model = glm::rotate(model, glm::radians(rotation), vec3(0.0f, 0.0f, 1.0f));
+        model = translate(model, vec3(-pivot.x, -pivot.y, 0.0f));
+    }
     // The model matrix is used to transform the vertices of the shape in relation to the world space.
     model = translate(model, vec3(pos, 1.0f));
     // The size of the shape is scaled by the model matrix to make the shape larger or smaller.
