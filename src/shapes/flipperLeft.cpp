@@ -19,12 +19,14 @@ void FlipperLeft::setUniformsAndDraw() const {
     }
 }
 
-void FlipperLeft::rotateWithinBounds(int delta, const unsigned int width) {
-    for (const unique_ptr<Shape> &s: shapes) {
-        s->moveX(delta);
-        if (s->getPosX() < -20) {
-            s->setPosX(width + 20);
-        }
+void FlipperLeft::rotate(float delta) {
+    vec2 pivotPoint(shapes[1]->getPosX(), shapes[1]->getPosY());
+
+    for (auto& s : shapes) {
+        s->setPivot(pivotPoint);
+        s->setRotation(delta);
+        s->setUniforms();
+        s->draw();
     }
 }
 
