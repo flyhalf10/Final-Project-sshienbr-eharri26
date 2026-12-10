@@ -157,6 +157,9 @@ protected:
         //
         vec2 size;
 
+        vec2 velocity;
+
+
         /// @brief The VAO of the shape
         color fill;
 
