@@ -39,6 +39,3 @@ bool FlipperLeft::isOverlapping(const Circle& c) const {
     }
     return overlap;
 }
-
-
-

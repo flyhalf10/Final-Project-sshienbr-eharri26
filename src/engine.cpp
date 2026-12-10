@@ -69,7 +69,7 @@ void Engine::initShapes() {
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
     // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
     float radius = 3;
-    vec2 velocity(0, -60);
+    vec2 velocity(50, -100);
     // get 3 random floats between 0 and 1 for RGB
     ball = make_unique<Circle>(shapeShader, vec2(width/2 - 200, height/2), radius, vec2(10,10), purple);
     ball->setVelocity(velocity);
