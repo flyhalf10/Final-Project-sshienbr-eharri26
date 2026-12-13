@@ -39,6 +39,7 @@ class Engine {
         unique_ptr<FlipperRight> rightFlipper;
         unique_ptr<Circle> ball;
         unique_ptr<Rect> startBlock;
+        unique_ptr<Rect> launchTunnelLeft;
 
         Shader shapeShader;
 

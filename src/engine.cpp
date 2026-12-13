@@ -13,6 +13,9 @@ const color magenta(1, 0, 1);
 const color orange(1, 163/255.0, 22/255.0);
 const color cyan (0, 1, 1);
 
+enum state {start, play, over};
+state screen = start;
+
 Engine::Engine() : keys() {
     this->initWindow();
     this->initShaders();
@@ -70,14 +73,16 @@ void Engine::initShapes() {
     // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
     float radius = 3;
     vec2 velocity(50, -100);
-    // get 3 random floats between 0 and 1 for RGB
-    ball = make_unique<Circle>(shapeShader, vec2(width / 2 - 200, height/2), radius, vec2(10,10), purple);
-    ball->setVelocity(velocity);
 
-    vec2 startBlockPos = vec2(width / 2 + (width / 3), 0);
+
+    float startBlockWidth = width / 2 + (width / 3);
+    vec2 startBlockPos = vec2(startBlockWidth, 0);
+    vec2 startBallPos = vec2(startBlockWidth, 28);
+
+    launchTunnelLeft = make_unique<Rect>(shapeShader, vec2(width / 2 + 120, height / 2 - 70), vec2(20, height - 70), brickRed);
     startBlock = make_unique<Rect>(shapeShader, startBlockPos, vec2(40, 20), brickRed);
 
-
+    ball = make_unique<Circle>(shapeShader, startBallPos, radius, vec2(0,0), purple);
 
     // TODO: Initialize shapes
 }
@@ -114,6 +119,11 @@ void Engine::checkBounds(unique_ptr<Circle> &bubble) const {
 
 void Engine::processInput() {
     glfwPollEvents();
+
+    if (screen == start && keys[GLFW_KEY_SPACE]) {
+        ball->setVelocity(vec2(30,400));
+        screen = play;
+    }
 
     // Set keys to true if pressed, false if released
     for (int key = 0; key < 1024; ++key) {
@@ -169,6 +179,12 @@ void Engine::update() {
         ball->setVelocity(velocity);
     }
 
+    if (launchTunnelLeft->isOverlapping(*ball)) {
+        vec2 velocity = ball->getVelocity();
+        velocity.x = -velocity.x;
+        ball->setVelocity(velocity);
+    }
+
     checkBounds(ball);
 
     ball->move(ball->getVelocity() * deltaTime);
@@ -181,10 +197,13 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
     rightFlipper->setUniformsAndDraw();
-    ball->setUniforms();
-    ball->draw();
     startBlock->setUniforms();
     startBlock->draw();
+    launchTunnelLeft->setUniforms();
+    launchTunnelLeft->draw();
+    ball->setUniforms();
+    ball->draw();
+
     glfwSwapBuffers(window);
 
 
