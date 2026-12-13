@@ -65,14 +65,19 @@ void Engine::initShaders() {
 }
 
 void Engine::initShapes() {
-    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
-    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
+    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(width / 6, 50));
+    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(width / 6 + 200, 50));
     // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
     float radius = 3;
     vec2 velocity(50, -100);
     // get 3 random floats between 0 and 1 for RGB
-    ball = make_unique<Circle>(shapeShader, vec2(width/2 - 200, height/2), radius, vec2(10,10), purple);
+    ball = make_unique<Circle>(shapeShader, vec2(width / 2 - 200, height/2), radius, vec2(10,10), purple);
     ball->setVelocity(velocity);
+
+    vec2 startBlockPos = vec2(width / 2 + (width / 3), 0);
+    startBlock = make_unique<Rect>(shapeShader, startBlockPos, vec2(40, 20), brickRed);
+
+
 
     // TODO: Initialize shapes
 }
@@ -178,7 +183,11 @@ void Engine::render() {
     rightFlipper->setUniformsAndDraw();
     ball->setUniforms();
     ball->draw();
+    startBlock->setUniforms();
+    startBlock->draw();
     glfwSwapBuffers(window);
+
+
 
 }
 
