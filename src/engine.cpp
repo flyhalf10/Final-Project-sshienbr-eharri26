@@ -109,10 +109,16 @@ void Engine::initShapes() {
     vec2 b(width, height - 90);        // lower right
     vec2 mid = (a + b) * 0.5f;
     vec2 d = b - a;
-
     ramp = make_unique<Rect>(shapeShader, mid, vec2(glm::length(d), RAMP_THICKNESS), brickRed);
     ramp->setPivot(mid);
     ramp->setRotation(glm::degrees(atan2(d.y, d.x)));
+
+    leftWall = make_unique<Rect>(shapeShader, vec2(10, height / 2), vec2(10, height), brickRed);
+    rightFunnel = make_unique<Rect>(shapeShader, vec2(4 * (width / 6), height / 4), vec2(10, height / 2), brickRed);
+    rightFunnel->setPivot(rightFunnel->getPos());
+    rightFunnel->setRotation(glm::degrees(atan2(d.y, d.x)));
+
+    bumper = make_unique<Circle>(shapeShader, vec2(250, height / 2 + 100), 6, orange);
 
     // TODO: Initialize shapes
 }
@@ -186,9 +192,15 @@ static void bounceAt(Circle &ball, vec2 closest, float e,
     vec2 n = delta / dist;
     ball.setPos(closest + n * r);
 
+    float velAlongNormal = glm::dot(surfaceVel, n);
+
     vec2 v = ball.getVelocity() - surfaceVel;
     float vn = glm::dot(v, n);
-    if (vn < 0.0f) v -= (1.0f + e) * vn * n;
+    if (vn < 0.0f) {
+        // Prevent micro-bouncing when sliding down angled ramps
+        float effectiveE = (glm::abs(vn) < 15.0f) ? 0.0f : e;
+        v -= (1.0f + effectiveE) * vn * n;
+    }
     ball.setVelocity(v + surfaceVel);
 }
 
@@ -223,9 +235,6 @@ void Engine::update() {
     float drainY = std::min(leftFlipper->getTip().y, rightFlipper->getTip().y);
     bool belowFlippersY = (ball->getPosY() < drainY);
 
-
-
-
     for (int i = 0; i < PHYSICS_STEPS; i++) {
         // has the ball made it left of the tunnel?
         if (screen == play && ball->getPos().x < gate->getPos().x - 15) {
@@ -234,13 +243,24 @@ void Engine::update() {
 
         if (gateClosing) {
             vec2 p = gate->getPos();
-            float closedY = height - gate->getSize().y / 2;
+            float closedY = height - gate->getSize().y - ball->getRadius() * 2.2f;
             p.y = std::min(p.y + GATE_SPEED * dt, closedY);
             gate->setPos(p);
         }
+        float funRad = glm::radians(rightFunnel->getRotation());
+        vec2 funDir = vec2(-glm::sin(funRad), glm::cos(funRad));
+
+        vec2 funA = rightFunnel->getPos() - (funDir * (rightFunnel->getSize().y / 2));
+        vec2 funB = rightFunnel->getPos() + (funDir * (rightFunnel->getSize().y / 2));
+
         bounceLine(*ball, vec2(width - 130, height), vec2(width, height - 90), RAMP_BOUNCE, RAMP_THICKNESS);
+        bounceLine(*ball, funA, funB, TUNNEL_BOUNCE, rightFunnel->getSize().x);
+
+
 
         bounceBox(*ball, gate->getPos(), gate->getSize(), TUNNEL_BOUNCE);
+        bounceBox(*ball, leftWall->getPos(), leftWall->getSize(), TUNNEL_BOUNCE);
+        bounceBox(*ball, rightFunnel->getPos(), rightFunnel->getSize(), TUNNEL_BOUNCE);
         leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
         rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -FLIPPER_ANGLE : 0.0f, dt);
 
@@ -253,6 +273,7 @@ void Engine::update() {
         bounceBox(*ball, startBlock->getPos(), startBlock->getSize(), START_BLOCK_BOUNCE);
         bounceFlipper(*ball, leftFlipper->getPivot(), leftFlipper->getTip(), leftFlipper->getAngularVelocity());
         bounceFlipper(*ball, rightFlipper->getPivot(), rightFlipper->getTip(), rightFlipper->getAngularVelocity());
+        bounceAt(*ball, bumper->getPos(), 1.5f, vec2(0.0f, 0.0f), bumper->getRadius() * bumper->getSize().x);
 
         checkBounds(ball);
     }
@@ -273,12 +294,18 @@ void Engine::render() {
 
     leftFlipper->setUniformsAndDraw();
     rightFlipper->setUniformsAndDraw();
+    leftWall->setUniforms();
+    leftWall->draw();
+    rightFunnel->setUniforms();
+    rightFunnel->draw();
     startBlock->setUniforms();
     startBlock->draw();
     gate->setUniforms();
     gate->draw();
     launchTunnelLeft->setUniforms();
     launchTunnelLeft->draw();
+    bumper->setUniforms();
+    bumper->draw();
     ball->setUniforms();
     ball->draw();
     ramp->setUniforms();

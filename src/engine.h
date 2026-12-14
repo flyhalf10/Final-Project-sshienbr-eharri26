@@ -12,6 +12,7 @@
 #include "shapes/circle.h"
 #include "shapes/flipperLeft.h"
 #include "shapes/flipperRight.h"
+#include "shapes/bumper.h"
 
 using std::vector, std::unique_ptr, std::make_unique, glm::ortho, glm::mat4, glm::vec3, glm::vec4;
 
@@ -20,44 +21,50 @@ using std::vector, std::unique_ptr, std::make_unique, glm::ortho, glm::mat4, glm
  * @details The Engine class is responsible for initializing the GLFW window, loading shaders, and rendering the game state.
  */
 class Engine {
-    private:
-        /// @brief The actual GLFW window.
-        GLFWwindow* window{};
+private:
+    /// @brief The actual GLFW window.
+    GLFWwindow *window{};
 
-        /// @brief The width and height of the window.
-        const unsigned int width = 800, height = 700; // Window dimensions
-        const vec2 BALL_START_POS = vec2(width - 60, 28);
-
-
-        /// @brief Keyboard state (True if pressed, false if not pressed).
-        /// @details Index this array with GLFW_KEY_{key} to get the state of a key.
-        bool keys[1024];
-
-        /// @brief Responsible for loading and storing all the shaders used in the project.
-        /// @details Initialized in initShaders()
-        unique_ptr<ShaderManager> shaderManager;
-
-        unique_ptr<FlipperLeft> leftFlipper;
-        unique_ptr<FlipperRight> rightFlipper;
-        unique_ptr<Circle> ball;
-        unique_ptr<Rect> startBlock;
-        unique_ptr<Rect> launchTunnelLeft;
-
-        unique_ptr<Rect> gate;
-        bool gateClosing = false;
-        vec2 gateStartPos;
-
-        unique_ptr<Rect> ramp;
-
-        Shader shapeShader;
-
-        bool leftFlippedLastFrame = false;
-        bool rightFlippedLastFrame = false;
-
-        float yPosLastFrame;
+    /// @brief The width and height of the window.
+    const unsigned int width = 800, height = 700; // Window dimensions
+    const vec2 BALL_START_POS = vec2(width - 60, 28);
 
 
-        double MouseX, MouseY;
+    /// @brief Keyboard state (True if pressed, false if not pressed).
+    /// @details Index this array with GLFW_KEY_{key} to get the state of a key.
+    bool keys[1024];
+
+    /// @brief Responsible for loading and storing all the shaders used in the project.
+    /// @details Initialized in initShaders()
+    unique_ptr<ShaderManager> shaderManager;
+
+    unique_ptr<FlipperLeft> leftFlipper;
+    unique_ptr<FlipperRight> rightFlipper;
+    unique_ptr<Circle> ball;
+    unique_ptr<Rect> startBlock;
+    unique_ptr<Rect> launchTunnelLeft;
+
+    unique_ptr<Rect> gate;
+    bool gateClosing = false;
+    vec2 gateStartPos;
+
+    unique_ptr<Rect> ramp;
+    unique_ptr<Rect> leftWall;
+    unique_ptr<Rect> leftFunnel;
+    unique_ptr<Rect> rightFunnel;
+
+    unique_ptr<Circle> bumper;
+
+
+    Shader shapeShader;
+
+    bool leftFlippedLastFrame = false;
+    bool rightFlippedLastFrame = false;
+
+    float yPosLastFrame;
+
+
+    double MouseX, MouseY;
 
     public:
         /// @brief Constructor for the Engine class.
