@@ -1,6 +1,6 @@
 #include "engine.h"
 #include <iostream>
-#include <launch.h>
+//#include <launch.h>
 
 const color skyBlue(77/255.0, 213/255.0, 240/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
@@ -218,6 +218,15 @@ void Engine::update() {
 
     float dt = std::min(deltaTime, MAX_FRAME_TIME) / PHYSICS_STEPS;
 
+
+    bool isBallBetweenFlippers = (ball->getPosX() > leftFlipper->getTip().x &&
+                                  ball->getPosX() < rightFlipper->getTip().x);
+    float drainY = std::min(leftFlipper->getTip().y, rightFlipper->getTip().y);
+    bool belowFlippersY = (ball->getPosY() < drainY);
+
+
+
+
     for (int i = 0; i < PHYSICS_STEPS; i++) {
         // has the ball made it left of the tunnel?
         if (screen == play && ball->getPos().x < gate->getPos().x - 15) {
@@ -248,6 +257,14 @@ void Engine::update() {
 
         checkBounds(ball);
     }
+
+    if (isBallBetweenFlippers && belowFlippersY) {
+        screen = start;
+        ball->setVelocity(vec2(0,0));
+        ball->setPos(BALL_START_POS);
+        gateClosing = false;
+        gate->setPos(gateStartPos);
+    }
 }
 
 void Engine::render() {
@@ -265,8 +282,6 @@ void Engine::render() {
     launchTunnelLeft->draw();
     ball->setUniforms();
     ball->draw();
-    ramp->setUniforms();
-    ramp->draw();
 
     // switch (screen) {
     //     case start: {
