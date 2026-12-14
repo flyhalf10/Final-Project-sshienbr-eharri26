@@ -34,6 +34,14 @@ public:
     // Return true if ball overlaps with the flipper
     // and false otherwise
     bool isOverlapping(const Shape& c) const;
+
+    float angle = 0.0f;            // degrees
+    float angularVelocity = 0.0f;  // radians per second
+
+    vec2 getPivot() const;
+    vec2 getTip() const;
+    float getAngularVelocity() const;
+    void update(float target, float dt);
 };
 
 

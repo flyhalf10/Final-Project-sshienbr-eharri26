@@ -19,6 +19,8 @@ private:
     // Store the shapes in a vector and use polymorphism
     // to draw
     vector<unique_ptr<Shape>> shapes;
+    float angle = 0.0f;            // degrees
+    float angularVelocity = 0.0f;  // radians per second
 
 public:
     // Constructors
@@ -34,6 +36,11 @@ public:
     // Return true if ball overlaps with the flipper
     // and false otherwise
     bool isOverlapping(const Circle& c) const;
+
+    vec2 getPivot() const;
+    vec2 getTip() const;
+    float getAngularVelocity() const;
+    void update(float target, float dt);
 
 };
 
