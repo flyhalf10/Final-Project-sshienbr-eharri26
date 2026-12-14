@@ -1,6 +1,5 @@
 #include "engine.h"
 #include <iostream>
-//#include <launch.h>
 
 const color skyBlue(77/255.0, 213/255.0, 240/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
@@ -29,7 +28,7 @@ const float FLIPPER_ANGLE = 30.0f;
 const float FLIPPER_THICKNESS = 13.0f;
 
 const float LAUNCH_VELOCITY_X = 0.0f;
-const float LAUNCH_VELOCITY_Y = 900.0f;
+const float LAUNCH_VELOCITY_Y = 1000.0f;
 
 const float GATE_SPEED = 80.0f;  // pixels per second
 
@@ -282,6 +281,8 @@ void Engine::render() {
     launchTunnelLeft->draw();
     ball->setUniforms();
     ball->draw();
+    ramp->setUniforms();
+    ramp->draw();
 
     // switch (screen) {
     //     case start: {
