@@ -31,6 +31,8 @@ const float FLIPPER_THICKNESS = 13.0f;
 const float LAUNCH_VELOCITY_X = 30.0f;
 const float LAUNCH_VELOCITY_Y = 900.0f;
 
+const float GATE_SPEED = 80.0f;  // pixels per second
+
 
 Engine::Engine() : keys() {
     this->initWindow();
@@ -88,8 +90,18 @@ void Engine::initShapes() {
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(width / 6 + 200, 50));
 
     launchTunnelLeft = make_unique<Rect>(shapeShader, vec2(width - 120, height / 2 - 70), vec2(20, height - 70), brickRed);
+
+    vec2 tunnelPos = launchTunnelLeft->getPos();
+    float tunnelTop = tunnelPos.y + launchTunnelLeft->getSize().y / 2;
+    float gateHeight = height - tunnelTop;
+
+    // starts hidden inside the tunnel
+    gate = make_unique<Rect>(shapeShader, vec2(tunnelPos.x, tunnelTop - gateHeight / 2),
+                             vec2(20, gateHeight), brickRed);
+    gateStartPos = gate->getPos();
+
     startBlock = make_unique<Rect>(shapeShader, vec2((width - 60), 0), vec2(40, 20), brickRed);
-    
+
 
     ball = make_unique<Circle>(shapeShader, BALL_START_POS, 3, vec2(0,0), purple);
 
@@ -136,7 +148,8 @@ void Engine::processInput() {
         screen = start;
         ball->setVelocity(vec2(0,0));
         ball->setPos(BALL_START_POS);
-
+        gateClosing = false;
+        gate->setPos(gateStartPos);
     }
 
     // Set keys to true if pressed, false if released
@@ -190,6 +203,19 @@ void Engine::update() {
     float dt = std::min(deltaTime, MAX_FRAME_TIME) / PHYSICS_STEPS;
 
     for (int i = 0; i < PHYSICS_STEPS; i++) {
+        // has the ball made it left of the tunnel?
+        if (screen == play && ball->getPos().x < gate->getPos().x - 15) {
+            gateClosing = true;
+        }
+
+        if (gateClosing) {
+            vec2 p = gate->getPos();
+            float closedY = height - gate->getSize().y / 2;
+            p.y = std::min(p.y + GATE_SPEED * dt, closedY);
+            gate->setPos(p);
+        }
+
+        bounceBox(*ball, gate->getPos(), gate->getSize(), TUNNEL_BOUNCE);
         leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
         rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -FLIPPER_ANGLE : 0.0f, dt);
 
@@ -212,29 +238,43 @@ void Engine::render() {
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
-    switch (screen) {
-        case start: {
-            leftFlipper->setUniformsAndDraw();
-            rightFlipper->setUniformsAndDraw();
-            startBlock->setUniforms();
-            startBlock->draw();
-            launchTunnelLeft->setUniforms();
-            launchTunnelLeft->draw();
-            ball->setUniforms();
-            ball->draw();
-        }
-        case play: {
-            leftFlipper->setUniformsAndDraw();
-            rightFlipper->setUniformsAndDraw();
-            startBlock->setUniforms();
-            startBlock->draw();
-            launchTunnelLeft->setUniforms();
-            launchTunnelLeft->draw();
-            ball->setUniforms();
-            ball->draw();
+    leftFlipper->setUniformsAndDraw();
+    rightFlipper->setUniformsAndDraw();
+    startBlock->setUniforms();
+    startBlock->draw();
+    gate->setUniforms();
+    gate->draw();
+    launchTunnelLeft->setUniforms();
+    launchTunnelLeft->draw();
+    ball->setUniforms();
+    ball->draw();
 
-        }
-    }
+    // switch (screen) {
+    //     case start: {
+    //         leftFlipper->setUniformsAndDraw();
+    //         rightFlipper->setUniformsAndDraw();
+    //         startBlock->setUniforms();
+    //         startBlock->draw();
+    //         launchTunnelLeft->setUniforms();
+    //         launchTunnelLeft->draw();
+    //         ball->setUniforms();
+    //         ball->draw();
+    //         gate->setPos(gate->getPos() - vec2(0, gate->getSize().y));
+    //     }
+    //     case play: {
+    //         leftFlipper->setUniformsAndDraw();
+    //         rightFlipper->setUniformsAndDraw();
+    //         startBlock->setUniforms();
+    //         startBlock->draw();
+    //         launchTunnelLeft->setUniforms();
+    //         launchTunnelLeft->draw();
+    //         ball->setUniforms();
+    //         ball->draw();
+    //         gate->setUniforms();
+    //         gate->draw();
+    //
+    //     }
+    // }
 
 
     glfwSwapBuffers(window);

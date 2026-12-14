@@ -43,6 +43,10 @@ class Engine {
         unique_ptr<Rect> startBlock;
         unique_ptr<Rect> launchTunnelLeft;
 
+        unique_ptr<Rect> gate;
+        bool gateClosing = false;
+        vec2 gateStartPos;
+
         Shader shapeShader;
 
         bool leftFlippedLastFrame = false;
