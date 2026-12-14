@@ -40,3 +40,27 @@ bool FlipperRight::isOverlapping(const Shape& c) const {
     }
     return overlap;
 }
+
+vec2 FlipperRight::getPivot() const {
+    return vec2(shapes[2]->getPosX(), shapes[2]->getPosY());
+}
+
+vec2 FlipperRight::getTip() const {
+    vec2 rest = vec2(shapes[1]->getPosX(), shapes[1]->getPosY()) - getPivot();
+    float a = glm::radians(angle);
+    return getPivot() + vec2(rest.x * cos(a) - rest.y * sin(a),
+                             rest.x * sin(a) + rest.y * cos(a));
+}
+
+float FlipperRight::getAngularVelocity() const {
+    return angularVelocity;
+}
+
+void FlipperRight::update(float target, float dt) {
+    if (dt <= 0.0f) return;
+    float maxStep = 600.0f * dt;  // flip speed, degrees per second
+    float change = glm::clamp(target - angle, -maxStep, maxStep);
+    angle += change;
+    angularVelocity = glm::radians(change / dt);
+    rotate(angle);
+}

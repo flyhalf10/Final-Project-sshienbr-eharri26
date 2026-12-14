@@ -25,7 +25,7 @@ class Engine {
         GLFWwindow* window{};
 
         /// @brief The width and height of the window.
-        const unsigned int width = 800, height = 800; // Window dimensions
+        const unsigned int width = 800, height = 700; // Window dimensions
 
         /// @brief Keyboard state (True if pressed, false if not pressed).
         /// @details Index this array with GLFW_KEY_{key} to get the state of a key.
@@ -38,14 +38,15 @@ class Engine {
         unique_ptr<FlipperLeft> leftFlipper;
         unique_ptr<FlipperRight> rightFlipper;
         unique_ptr<Circle> ball;
-        unique_ptr<Rect> wall;
+        unique_ptr<Rect> startBlock;
+        unique_ptr<Rect> launchTunnelLeft;
 
         Shader shapeShader;
 
         bool leftFlippedLastFrame = false;
         bool rightFlippedLastFrame = false;
 
-        vec2 gravity = vec2(0.0f, -500.0f);
+        float yPosLastFrame;
 
 
         double MouseX, MouseY;

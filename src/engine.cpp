@@ -13,6 +13,9 @@ const color magenta(1, 0, 1);
 const color orange(1, 163/255.0, 22/255.0);
 const color cyan (0, 1, 1);
 
+enum state {start, play, over};
+state screen = start;
+
 Engine::Engine() : keys() {
     this->initWindow();
     this->initShaders();
@@ -65,25 +68,30 @@ void Engine::initShaders() {
 }
 
 void Engine::initShapes() {
-    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(200, 50));
-    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(400, 50));
+    leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(width / 6, 50));
+    rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(width / 6 + 200, 50));
     // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
     float radius = 3;
     vec2 velocity(50, -100);
-    // get 3 random floats between 0 and 1 for RGB
-    ball = make_unique<Circle>(shapeShader, vec2(width/2 - 200, height/2), radius, vec2(10,10), purple);
-    ball->setVelocity(velocity);
+
+
+    float startBlockXPos = width / 2 + (width / 3);
+    vec2 startBlockPos = vec2(startBlockXPos, 0);
+    vec2 startBallPos = vec2(width - 60, 28);
+
+    launchTunnelLeft = make_unique<Rect>(shapeShader, vec2(width - 120, height / 2 - 70), vec2(20, height - 70), brickRed);
+    startBlock = make_unique<Rect>(shapeShader, vec2((width - 60), 0), vec2(40, 20), brickRed);
+
+    ball = make_unique<Circle>(shapeShader, startBallPos, radius, vec2(0,0), purple);
 
     // TODO: Initialize shapes
 }
 
 
-void Engine::checkBounds(unique_ptr<Circle> &bubble) const {
+void Engine::checkBounds(unique_ptr<Circle> &ball) const {
     vec2 position = ball->getPos();
     vec2 velocity = ball->getVelocity();
     float ballRadius = ball->getRadius();
-
-    position += velocity * deltaTime;
 
     // If any bubble hits the edges of the screen, bounce it in the other direction
     if (position.x - ballRadius <= 0) {
@@ -109,6 +117,11 @@ void Engine::checkBounds(unique_ptr<Circle> &bubble) const {
 
 void Engine::processInput() {
     glfwPollEvents();
+
+    if (screen == start && keys[GLFW_KEY_SPACE]) {
+        ball->setVelocity(vec2(230,1000));
+        screen = play;
+    }
 
     // Set keys to true if pressed, false if released
     for (int key = 0; key < 1024; ++key) {
@@ -141,38 +154,61 @@ void Engine::processInput() {
     if (rightFlippedLastFrame && glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_RELEASE) {
         rightFlipper->rotate(0.0f);
     }
+}
 
-    leftFlippedLastFrame = leftFlipped;
-    rightFlippedLastFrame = rightFlipped;
+// closest = the nearest point on an object to the ball
+static void bounceAt(Circle &ball, vec2 closest, float e,
+                   vec2 surfaceVel = vec2(0, 0), float thickness = 0.0f) {
+    vec2 delta = ball.getPos() - closest;
+    float dist = glm::length(delta);
+    float r = ball.getRadius() + thickness;
+    if (dist >= r || dist == 0.0f) return;
+
+    vec2 n = delta / dist;
+    ball.setPos(closest + n * r);
+
+    vec2 v = ball.getVelocity() - surfaceVel;
+    float vn = glm::dot(v, n);
+    if (vn < 0.0f) v -= (1.0f + e) * vn * n;
+    ball.setVelocity(v + surfaceVel);
+}
+
+static void bounceBox(Circle &ball, vec2 center, vec2 size, float e) {
+    vec2 closest = glm::clamp(ball.getPos(), center - size * 0.5f, center + size * 0.5f);
+    bounceAt(ball, closest, e);
+}
+
+static void bounceFlipper(Circle &ball, vec2 pivot, vec2 tip, float w) {
+    vec2 ab = tip - pivot;
+    float t = glm::clamp(glm::dot(ball.getPos() - pivot, ab) / glm::dot(ab, ab), 0.0f, 1.0f);
+    vec2 r = ab * t;
+    bounceAt(ball, pivot + r, 0.5f, vec2(-w * r.y, w * r.x), 13.0f);
 }
 
 void Engine::update() {
-    // Calculate delta time
     float currentFrame = glfwGetTime();
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
-    ball->setVelocity(ball->getVelocity() + gravity * deltaTime);
-    ball->setVelocity(ball->getVelocity() * 0.999f);
-    ball->move(ball->getVelocity() * deltaTime);
+    const int steps = 8;
+    float dt = std::min(deltaTime, 1.0f / 30.0f) / steps;
 
+    for (int i = 0; i < steps; i++) {
+        leftFlipper->update(keys[GLFW_KEY_LEFT] ? 30.0f : 0.0f, dt);
+        rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -30.0f : 0.0f, dt);
 
-    if (leftFlipper->isOverlapping(*ball)) {
-            vec2 velocity = ball->getVelocity();
-            velocity.y = -velocity.y;
-            ball->setVelocity(velocity);
+        vec2 v = ball->getVelocity();
+        v.y -= 500.0f * dt;  // gravity
+        ball->setVelocity(v);
+        ball->setPos(ball->getPos() + v * dt);
+
+        bounceBox(*ball, launchTunnelLeft->getPos(), launchTunnelLeft->getSize(), 0.5f);
+        bounceBox(*ball, startBlock->getPos(), startBlock->getSize(), 0.3f);
+        bounceFlipper(*ball, leftFlipper->getPivot(), leftFlipper->getTip(), leftFlipper->getAngularVelocity());
+        bounceFlipper(*ball, rightFlipper->getPivot(), rightFlipper->getTip(), rightFlipper->getAngularVelocity());
+
+        checkBounds(ball);
     }
-
-    if (rightFlipper->isOverlapping(*ball)) {
-        vec2 velocity = ball->getVelocity();
-        velocity.y = -velocity.y;
-        ball->setVelocity(velocity);
-    }
-
-    checkBounds(ball);
-
-
-    // TODO: Implement collision-based physics between the pinball board and ball
 }
 
 void Engine::render() {
@@ -181,9 +217,16 @@ void Engine::render() {
     glClear(GL_COLOR_BUFFER_BIT);
     leftFlipper->setUniformsAndDraw();
     rightFlipper->setUniformsAndDraw();
+    startBlock->setUniforms();
+    startBlock->draw();
+    launchTunnelLeft->setUniforms();
+    launchTunnelLeft->draw();
     ball->setUniforms();
     ball->draw();
+
     glfwSwapBuffers(window);
+
+
 
 }
 
