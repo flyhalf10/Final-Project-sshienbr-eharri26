@@ -88,7 +88,7 @@ void Engine::initShapes() {
 }
 
 
-void Engine::checkBounds(unique_ptr<Circle> &bubble) const {
+void Engine::checkBounds(unique_ptr<Circle> &ball) const {
     vec2 position = ball->getPos();
     vec2 velocity = ball->getVelocity();
     float ballRadius = ball->getRadius();
@@ -167,20 +167,24 @@ void Engine::update() {
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
+    float yPosThisFrame = ball->getPosY();
+    vec2 velocity = ball->getVelocity();
+
+    if (yPosThisFrame > yPosLastFrame) {
+        
+    }
+
     if (leftFlipper->isOverlapping(*ball)) {
-            vec2 velocity = ball->getVelocity();
             velocity.y = -velocity.y;
             ball->setVelocity(velocity);
     }
 
     if (rightFlipper->isOverlapping(*ball)) {
-        vec2 velocity = ball->getVelocity();
         velocity.y = -velocity.y;
         ball->setVelocity(velocity);
     }
 
     if (launchTunnelLeft->isOverlapping(*ball)) {
-        vec2 velocity = ball->getVelocity();
         velocity.x = -velocity.x;
         ball->setVelocity(velocity);
     }
@@ -188,6 +192,9 @@ void Engine::update() {
     checkBounds(ball);
 
     ball->move(ball->getVelocity() * deltaTime);
+
+    yPosLastFrame = yPosThisFrame;
+
     // TODO: Implement collision-based physics between the pinball board and ball
 }
 

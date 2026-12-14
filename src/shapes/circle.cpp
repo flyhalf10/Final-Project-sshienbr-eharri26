@@ -64,27 +64,26 @@ bool Circle::isOverlapping(const Shape& other) const {
 void Circle::bounce(Circle &other) {
     glm::vec2 delta = other.getPos() - this->getPos();
     float distance = glm::length(delta);
-    float overlap = 0.5f * (this->getRadius() + other.getRadius() - distance);
+    float overlap = this->getRadius() + other.getRadius() - distance;
 
-    // Check if circles are overlapping
-    if (overlap > 0) {
-        // Adjust positions based on radius (as a proxy for mass)
-        float thisMass = this->getRadius() * this->getRadius() * M_PI;
-        float otherMass = other.getRadius() * other.getRadius() * M_PI;
-        float totalMass = thisMass + otherMass;
+    if (overlap <= 0.0f || distance == 0.0f) return;
 
-        this->setPos(this->getPos() - overlap * (thisMass / totalMass) * delta / distance);
-        other.setPos(other.getPos() + overlap * (otherMass / totalMass) * delta / distance);
+    glm::vec2 n = delta / distance;  // from this toward other
 
-        // Velocity calculations for elastic collision
-        glm::vec2 thisVelocity = this->getVelocity();
-        glm::vec2 otherVelocity = other.getVelocity();
-        glm::vec2 velocityDifference = thisVelocity - otherVelocity;
+    // Area as mass (pi cancels out)
+    float thisMass = this->getRadius() * this->getRadius();
+    float otherMass = other.getRadius() * other.getRadius();
+    float totalMass = thisMass + otherMass;
 
-        float dotProduct = glm::dot(velocityDifference, delta) / (distance * distance);
-        glm::vec2 collisionNormal = dotProduct * delta;
+    this->setPos(this->getPos() - n * overlap * (otherMass / totalMass));
+    other.setPos(other.getPos() + n * overlap * (thisMass / totalMass));
 
-        this->setVelocity(thisVelocity - (2 * otherMass / totalMass) * collisionNormal);
-        other.setVelocity(otherVelocity + (2 * thisMass / totalMass) * collisionNormal);
-    }
+    float approach = glm::dot(this->getVelocity() - other.getVelocity(), n);
+    if (approach <= 0.0f) return;  // already separating
+
+    float e = 0.9f;  // bounciness
+    glm::vec2 impulse = (1.0f + e) * approach * n;
+
+    this->setVelocity(this->getVelocity() - impulse * (otherMass / totalMass));
+    other.setVelocity(other.getVelocity() + impulse * (thisMass / totalMass));
 }

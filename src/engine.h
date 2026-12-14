@@ -46,6 +46,8 @@ class Engine {
         bool leftFlippedLastFrame = false;
         bool rightFlippedLastFrame = false;
 
+        float yPosLastFrame;
+
 
         double MouseX, MouseY;
 
