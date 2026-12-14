@@ -152,6 +152,11 @@ void Engine::update() {
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
+    ball->setVelocity(ball->getVelocity() + gravity * deltaTime);
+    ball->setVelocity(ball->getVelocity() * 0.999f);
+    ball->move(ball->getVelocity() * deltaTime);
+
+
     if (leftFlipper->isOverlapping(*ball)) {
             vec2 velocity = ball->getVelocity();
             velocity.y = -velocity.y;
@@ -166,7 +171,7 @@ void Engine::update() {
 
     checkBounds(ball);
 
-    ball->move(ball->getVelocity() * deltaTime);
+
     // TODO: Implement collision-based physics between the pinball board and ball
 }
 
