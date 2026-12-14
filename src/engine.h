@@ -26,6 +26,8 @@ class Engine {
 
         /// @brief The width and height of the window.
         const unsigned int width = 800, height = 700; // Window dimensions
+        const vec2 BALL_START_POS = vec2(width - 60, 28);
+
 
         /// @brief Keyboard state (True if pressed, false if not pressed).
         /// @details Index this array with GLFW_KEY_{key} to get the state of a key.

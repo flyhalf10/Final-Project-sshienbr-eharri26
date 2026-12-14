@@ -28,7 +28,9 @@ const float START_BLOCK_BOUNCE = 0.3f;
 const float FLIPPER_ANGLE = 30.0f;
 const float FLIPPER_THICKNESS = 13.0f;
 
-const vec2 LAUNCH_VELOCITY(30.0f, 900.0f);
+const float LAUNCH_VELOCITY_X = 30.0f;
+const float LAUNCH_VELOCITY_Y = 900.0f;
+
 
 Engine::Engine() : keys() {
     this->initWindow();
@@ -87,8 +89,9 @@ void Engine::initShapes() {
 
     launchTunnelLeft = make_unique<Rect>(shapeShader, vec2(width - 120, height / 2 - 70), vec2(20, height - 70), brickRed);
     startBlock = make_unique<Rect>(shapeShader, vec2((width - 60), 0), vec2(40, 20), brickRed);
+    
 
-    ball = make_unique<Circle>(shapeShader, vec2(width - 60, 28), 3, vec2(0,0), purple);
+    ball = make_unique<Circle>(shapeShader, BALL_START_POS, 3, vec2(0,0), purple);
 
     // TODO: Initialize shapes
 }
@@ -125,8 +128,15 @@ void Engine::processInput() {
     glfwPollEvents();
 
     if (screen == start && keys[GLFW_KEY_SPACE]) {
-        ball->setVelocity(LAUNCH_VELOCITY);
+        ball->setVelocity(vec2(LAUNCH_VELOCITY_X + (rand() % 500), LAUNCH_VELOCITY_Y));
         screen = play;
+    }
+
+    if (screen == play && keys[GLFW_KEY_R]) {
+        screen = start;
+        ball->setVelocity(vec2(0,0));
+        ball->setPos(BALL_START_POS);
+
     }
 
     // Set keys to true if pressed, false if released
@@ -141,25 +151,6 @@ void Engine::processInput() {
     if (keys[GLFW_KEY_ESCAPE])
         glfwSetWindowShouldClose(window, true);
 
-    bool leftFlipped = glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_PRESS;
-    bool rightFlipped = glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_PRESS;
-
-
-    if (keys[GLFW_KEY_LEFT]) {
-            leftFlipper->rotate(FLIPPER_ANGLE);
-    }
-
-    if (leftFlippedLastFrame && glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_RELEASE) {
-        leftFlipper->rotate(0.0f);
-    }
-
-    if (keys[GLFW_KEY_RIGHT]) {
-        rightFlipper->rotate(-FLIPPER_ANGLE);
-    }
-
-    if (rightFlippedLastFrame && glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_RELEASE) {
-        rightFlipper->rotate(0.0f);
-    }
 }
 
 // closest = the nearest point on an object to the ball
@@ -196,10 +187,9 @@ void Engine::update() {
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
-    const int steps = PHYSICS_STEPS;
-    float dt = std::min(deltaTime, MAX_FRAME_TIME) / steps;
+    float dt = std::min(deltaTime, MAX_FRAME_TIME) / PHYSICS_STEPS;
 
-    for (int i = 0; i < steps; i++) {
+    for (int i = 0; i < PHYSICS_STEPS; i++) {
         leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
         rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -FLIPPER_ANGLE : 0.0f, dt);
 
@@ -221,14 +211,31 @@ void Engine::render() {
     // TODO: Draw and set uniforms of shapes in proper order
     glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
-    leftFlipper->setUniformsAndDraw();
-    rightFlipper->setUniformsAndDraw();
-    startBlock->setUniforms();
-    startBlock->draw();
-    launchTunnelLeft->setUniforms();
-    launchTunnelLeft->draw();
-    ball->setUniforms();
-    ball->draw();
+
+    switch (screen) {
+        case start: {
+            leftFlipper->setUniformsAndDraw();
+            rightFlipper->setUniformsAndDraw();
+            startBlock->setUniforms();
+            startBlock->draw();
+            launchTunnelLeft->setUniforms();
+            launchTunnelLeft->draw();
+            ball->setUniforms();
+            ball->draw();
+        }
+        case play: {
+            leftFlipper->setUniformsAndDraw();
+            rightFlipper->setUniformsAndDraw();
+            startBlock->setUniforms();
+            startBlock->draw();
+            launchTunnelLeft->setUniforms();
+            launchTunnelLeft->draw();
+            ball->setUniforms();
+            ball->draw();
+
+        }
+    }
+
 
     glfwSwapBuffers(window);
 
