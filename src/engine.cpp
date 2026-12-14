@@ -28,10 +28,13 @@ const float START_BLOCK_BOUNCE = 0.3f;
 const float FLIPPER_ANGLE = 30.0f;
 const float FLIPPER_THICKNESS = 13.0f;
 
-const float LAUNCH_VELOCITY_X = 30.0f;
+const float LAUNCH_VELOCITY_X = 0.0f;
 const float LAUNCH_VELOCITY_Y = 900.0f;
 
 const float GATE_SPEED = 80.0f;  // pixels per second
+
+const float RAMP_BOUNCE = 0.8f;
+const float RAMP_THICKNESS = 10.0f;
 
 
 Engine::Engine() : keys() {
@@ -101,9 +104,16 @@ void Engine::initShapes() {
     gateStartPos = gate->getPos();
 
     startBlock = make_unique<Rect>(shapeShader, vec2((width - 60), 0), vec2(40, 20), brickRed);
-
-
     ball = make_unique<Circle>(shapeShader, BALL_START_POS, 3, vec2(0,0), purple);
+
+    vec2 a(width - 130, height);       // upper left
+    vec2 b(width, height - 90);        // lower right
+    vec2 mid = (a + b) * 0.5f;
+    vec2 d = b - a;
+
+    ramp = make_unique<Rect>(shapeShader, mid, vec2(glm::length(d), RAMP_THICKNESS), brickRed);
+    ramp->setPivot(mid);
+    ramp->setRotation(glm::degrees(atan2(d.y, d.x)));
 
     // TODO: Initialize shapes
 }
@@ -140,7 +150,7 @@ void Engine::processInput() {
     glfwPollEvents();
 
     if (screen == start && keys[GLFW_KEY_SPACE]) {
-        ball->setVelocity(vec2(LAUNCH_VELOCITY_X + (rand() % 500), LAUNCH_VELOCITY_Y));
+        ball->setVelocity(vec2(LAUNCH_VELOCITY_X, LAUNCH_VELOCITY_Y));
         screen = play;
     }
 
@@ -183,6 +193,12 @@ static void bounceAt(Circle &ball, vec2 closest, float e,
     ball.setVelocity(v + surfaceVel);
 }
 
+static void bounceLine(Circle &ball, vec2 a, vec2 b, float e, float thickness) {
+    vec2 ab = b - a;
+    float t = glm::clamp(glm::dot(ball.getPos() - a, ab) / glm::dot(ab, ab), 0.0f, 1.0f);
+    bounceAt(ball, a + ab * t, e, vec2(0, 0), thickness / 2);
+}
+
 static void bounceBox(Circle &ball, vec2 center, vec2 size, float e) {
     vec2 closest = glm::clamp(ball.getPos(), center - size * 0.5f, center + size * 0.5f);
     bounceAt(ball, closest, e);
@@ -214,6 +230,7 @@ void Engine::update() {
             p.y = std::min(p.y + GATE_SPEED * dt, closedY);
             gate->setPos(p);
         }
+        bounceLine(*ball, vec2(width - 130, height), vec2(width, height - 90), RAMP_BOUNCE, RAMP_THICKNESS);
 
         bounceBox(*ball, gate->getPos(), gate->getSize(), TUNNEL_BOUNCE);
         leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
@@ -248,6 +265,8 @@ void Engine::render() {
     launchTunnelLeft->draw();
     ball->setUniforms();
     ball->draw();
+    ramp->setUniforms();
+    ramp->draw();
 
     // switch (screen) {
     //     case start: {

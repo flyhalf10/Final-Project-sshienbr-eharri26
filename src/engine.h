@@ -47,6 +47,8 @@ class Engine {
         bool gateClosing = false;
         vec2 gateStartPos;
 
+        unique_ptr<Rect> ramp;
+
         Shader shapeShader;
 
         bool leftFlippedLastFrame = false;
