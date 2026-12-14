@@ -1,5 +1,6 @@
 #include "engine.h"
 #include <iostream>
+#include <launch.h>
 
 const color skyBlue(77/255.0, 213/255.0, 240/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
@@ -15,6 +16,19 @@ const color cyan (0, 1, 1);
 
 enum state {start, play, over};
 state screen = start;
+
+const float GRAVITY = 500.0f;
+const int PHYSICS_STEPS = 8;
+const float MAX_FRAME_TIME = 1.0f / 30.0f;
+
+const float FLIPPER_BOUNCE = 0.5f;
+const float TUNNEL_BOUNCE = 0.5f;
+const float START_BLOCK_BOUNCE = 0.3f;
+
+const float FLIPPER_ANGLE = 30.0f;
+const float FLIPPER_THICKNESS = 13.0f;
+
+const vec2 LAUNCH_VELOCITY(30.0f, 900.0f);
 
 Engine::Engine() : keys() {
     this->initWindow();
@@ -70,19 +84,11 @@ void Engine::initShaders() {
 void Engine::initShapes() {
     leftFlipper = make_unique<FlipperLeft>(shapeShader, vec2(width / 6, 50));
     rightFlipper = make_unique<FlipperRight>(shapeShader, vec2(width / 6 + 200, 50));
-    // ball = make_unique<Circle>(shapeShader, vec2(400, 500), 3.0f, purple);
-    float radius = 3;
-    vec2 velocity(50, -100);
-
-
-    float startBlockXPos = width / 2 + (width / 3);
-    vec2 startBlockPos = vec2(startBlockXPos, 0);
-    vec2 startBallPos = vec2(width - 60, 28);
 
     launchTunnelLeft = make_unique<Rect>(shapeShader, vec2(width - 120, height / 2 - 70), vec2(20, height - 70), brickRed);
     startBlock = make_unique<Rect>(shapeShader, vec2((width - 60), 0), vec2(40, 20), brickRed);
 
-    ball = make_unique<Circle>(shapeShader, startBallPos, radius, vec2(0,0), purple);
+    ball = make_unique<Circle>(shapeShader, vec2(width - 60, 28), 3, vec2(0,0), purple);
 
     // TODO: Initialize shapes
 }
@@ -119,7 +125,7 @@ void Engine::processInput() {
     glfwPollEvents();
 
     if (screen == start && keys[GLFW_KEY_SPACE]) {
-        ball->setVelocity(vec2(230,1000));
+        ball->setVelocity(LAUNCH_VELOCITY);
         screen = play;
     }
 
@@ -140,7 +146,7 @@ void Engine::processInput() {
 
 
     if (keys[GLFW_KEY_LEFT]) {
-            leftFlipper->rotate(30.0f);
+            leftFlipper->rotate(FLIPPER_ANGLE);
     }
 
     if (leftFlippedLastFrame && glfwGetKey(window, GLFW_KEY_LEFT) == GLFW_RELEASE) {
@@ -148,7 +154,7 @@ void Engine::processInput() {
     }
 
     if (keys[GLFW_KEY_RIGHT]) {
-        rightFlipper->rotate(-30.0f);
+        rightFlipper->rotate(-FLIPPER_ANGLE);
     }
 
     if (rightFlippedLastFrame && glfwGetKey(window, GLFW_KEY_RIGHT) == GLFW_RELEASE) {
@@ -182,7 +188,7 @@ static void bounceFlipper(Circle &ball, vec2 pivot, vec2 tip, float w) {
     vec2 ab = tip - pivot;
     float t = glm::clamp(glm::dot(ball.getPos() - pivot, ab) / glm::dot(ab, ab), 0.0f, 1.0f);
     vec2 r = ab * t;
-    bounceAt(ball, pivot + r, 0.5f, vec2(-w * r.y, w * r.x), 13.0f);
+    bounceAt(ball, pivot + r, FLIPPER_BOUNCE, vec2(-w * r.y, w * r.x), FLIPPER_THICKNESS);
 }
 
 void Engine::update() {
@@ -190,20 +196,20 @@ void Engine::update() {
     deltaTime = currentFrame - lastFrame;
     lastFrame = currentFrame;
 
-    const int steps = 8;
-    float dt = std::min(deltaTime, 1.0f / 30.0f) / steps;
+    const int steps = PHYSICS_STEPS;
+    float dt = std::min(deltaTime, MAX_FRAME_TIME) / steps;
 
     for (int i = 0; i < steps; i++) {
-        leftFlipper->update(keys[GLFW_KEY_LEFT] ? 30.0f : 0.0f, dt);
-        rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -30.0f : 0.0f, dt);
+        leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
+        rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -FLIPPER_ANGLE : 0.0f, dt);
 
         vec2 v = ball->getVelocity();
-        v.y -= 500.0f * dt;  // gravity
+        v.y -= GRAVITY * dt;
         ball->setVelocity(v);
         ball->setPos(ball->getPos() + v * dt);
 
-        bounceBox(*ball, launchTunnelLeft->getPos(), launchTunnelLeft->getSize(), 0.5f);
-        bounceBox(*ball, startBlock->getPos(), startBlock->getSize(), 0.3f);
+        bounceBox(*ball, launchTunnelLeft->getPos(), launchTunnelLeft->getSize(), TUNNEL_BOUNCE);
+        bounceBox(*ball, startBlock->getPos(), startBlock->getSize(), START_BLOCK_BOUNCE);
         bounceFlipper(*ball, leftFlipper->getPivot(), leftFlipper->getTip(), leftFlipper->getAngularVelocity());
         bounceFlipper(*ball, rightFlipper->getPivot(), rightFlipper->getTip(), rightFlipper->getAngularVelocity());
 

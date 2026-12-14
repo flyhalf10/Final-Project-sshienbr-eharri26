@@ -58,7 +58,7 @@ float FlipperRight::getAngularVelocity() const {
 
 void FlipperRight::update(float target, float dt) {
     if (dt <= 0.0f) return;
-    float maxStep = 600.0f * dt;  // flip speed, degrees per second
+    float maxStep = 600.0f * dt;
     float change = glm::clamp(target - angle, -maxStep, maxStep);
     angle += change;
     angularVelocity = glm::radians(change / dt);
