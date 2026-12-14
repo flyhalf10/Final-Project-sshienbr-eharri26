@@ -1,6 +1,5 @@
 #include "engine.h"
 #include <iostream>
-#include <launch.h>
 
 const color skyBlue(77/255.0, 213/255.0, 240/255.0);
 const color grassGreen(26/255.0, 176/255.0, 56/255.0);
@@ -29,7 +28,7 @@ const float FLIPPER_ANGLE = 30.0f;
 const float FLIPPER_THICKNESS = 13.0f;
 
 const float LAUNCH_VELOCITY_X = 0.0f;
-const float LAUNCH_VELOCITY_Y = 900.0f;
+const float LAUNCH_VELOCITY_Y = 1000.0f;
 
 const float GATE_SPEED = 80.0f;  // pixels per second
 
@@ -111,7 +110,7 @@ void Engine::initShapes() {
     vec2 mid = (a + b) * 0.5f;
     vec2 d = b - a;
 
-    ramp = make_unique<Rect>(shapeShader, mid, vec2(glm::length(d), RAMP_THICKNESS), brickRed);
+    ramp = make_unique<Rect>(shapeShader, mid, vec2(glm::length(d) - 10, RAMP_THICKNESS), brickRed);
     ramp->setPivot(mid);
     ramp->setRotation(glm::degrees(atan2(d.y, d.x)));
 
@@ -252,7 +251,7 @@ void Engine::update() {
 
 void Engine::render() {
     // TODO: Draw and set uniforms of shapes in proper order
-    glClearColor(skyBlue.red,skyBlue.green, skyBlue.blue, 1.0f);
+    glClearColor(0,0,0, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
 
     leftFlipper->setUniformsAndDraw();
