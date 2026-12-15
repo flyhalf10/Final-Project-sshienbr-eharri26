@@ -247,7 +247,7 @@ void Engine::update() {
 
         if (gateClosing) {
             vec2 p = gate->getPos();
-            float closedY = height - gate->getSize().y - ball->getRadius() * 2.2f;
+            float closedY = height - gate->getSize().y / 2;
             p.y = std::min(p.y + GATE_SPEED * dt, closedY);
             gate->setPos(p);
         }
@@ -265,8 +265,7 @@ void Engine::update() {
 
         bounceBox(*ball, gate->getPos(), gate->getSize(), TUNNEL_BOUNCE);
         bounceBox(*ball, leftWall->getPos(), leftWall->getSize(), TUNNEL_BOUNCE);
-        bounceBox(*ball, rightFunnel->getPos(), rightFunnel->getSize(), TUNNEL_BOUNCE);
-        leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
+        bounceBox(*ball, launchTunnelLeft->getPos(), launchTunnelLeft->getSize(), TUNNEL_BOUNCE);        leftFlipper->update(keys[GLFW_KEY_LEFT] ? FLIPPER_ANGLE : 0.0f, dt);
         rightFlipper->update(keys[GLFW_KEY_RIGHT] ? -FLIPPER_ANGLE : 0.0f, dt);
 
         vec2 v = ball->getVelocity();
@@ -277,7 +276,11 @@ void Engine::update() {
         bounceBox(*ball, startBlock->getPos(), startBlock->getSize(), START_BLOCK_BOUNCE);
         bounceFlipper(*ball, leftFlipper->getPivot(), leftFlipper->getTip(), leftFlipper->getAngularVelocity());
         bounceFlipper(*ball, rightFlipper->getPivot(), rightFlipper->getTip(), rightFlipper->getAngularVelocity());
-        bounceAt(*ball, bumper->getPos(), 1.5f, vec2(0.0f, 0.0f), bumper->getRadius() * bumper->getSize().x);
+        float ballDrawn = ball->getRadius() * ball->getSize().x;
+        for (Circle* b : {bumper.get(), bumper2.get()}) {
+            float reach = b->getRadius() * b->getSize().x + ballDrawn - ball->getRadius();
+            bounceAt(*ball, b->getPos(), 1.5f, vec2(0, 0), reach);
+        }
 
         if (ball->getPosY() - ball->getRadius() <= 0) {
             screen = start;
