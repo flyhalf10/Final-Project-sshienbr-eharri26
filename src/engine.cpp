@@ -128,9 +128,9 @@ void Engine::initShapes() {
     leftFunnel = makeFunnel(vec2(width / 6 - 50, 58), vec2(10, 200));
     rightFunnel = makeFunnel(vec2(width / 6 + 250, 58), vec2(width - 130, 200));
 
-    bumper = make_unique<Circle>(shapeShader, vec2(250, height / 2 + 100), 6, orange);
+    bumper = make_unique<Circle>(shapeShader, vec2(150, height / 2 + 100), 5, orange);
+    bumper2 = make_unique<Circle>(shapeShader, vec2(500, height / 2), 5, grassGreen);
 
-    // TODO: Initialize shapes
 }
 
 
@@ -286,7 +286,7 @@ void Engine::update() {
             gateClosing = false;
             gate->setPos(gateStartPos);
         }
-        
+
         checkBounds(ball);
     }
 }
@@ -310,6 +310,8 @@ void Engine::render() {
     launchTunnelLeft->draw();
     bumper->setUniforms();
     bumper->draw();
+    bumper2->setUniforms();
+    bumper2->draw();
     ball->setUniforms();
     ball->draw();
     ramp->setUniforms();

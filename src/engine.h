@@ -54,6 +54,7 @@ private:
     unique_ptr<Rect> rightFunnel;
 
     unique_ptr<Circle> bumper;
+    unique_ptr<Circle> bumper2;
 
 
     Shader shapeShader;
