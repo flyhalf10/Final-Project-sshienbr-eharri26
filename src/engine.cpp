@@ -118,9 +118,9 @@ void Engine::initShapes() {
     rightFunnel->setPivot(rightFunnel->getPos());
     rightFunnel->setRotation(glm::degrees(atan2(d.y, d.x)));
 
-    bumper = make_unique<Circle>(shapeShader, vec2(250, height / 2 + 100), 6, orange);
+    bumper = make_unique<Circle>(shapeShader, vec2(150, height / 2 + 100), 5, orange);
+    bumper2 = make_unique<Circle>(shapeShader, vec2(500, height / 2), 5, grassGreen);
 
-    // TODO: Initialize shapes
 }
 
 
@@ -274,11 +274,12 @@ void Engine::update() {
         bounceFlipper(*ball, leftFlipper->getPivot(), leftFlipper->getTip(), leftFlipper->getAngularVelocity());
         bounceFlipper(*ball, rightFlipper->getPivot(), rightFlipper->getTip(), rightFlipper->getAngularVelocity());
         bounceAt(*ball, bumper->getPos(), 1.5f, vec2(0.0f, 0.0f), bumper->getRadius() * bumper->getSize().x);
+        bounceAt(*ball, bumper2->getPos(), 1.5f, vec2(0.0f, 0.0f), bumper2->getRadius() * bumper2->getSize().x);
 
         checkBounds(ball);
     }
 
-    if (isBallBetweenFlippers && belowFlippersY) {
+    if (belowFlippersY && gateClosing) {
         screen = start;
         ball->setVelocity(vec2(0,0));
         ball->setPos(BALL_START_POS);
@@ -306,6 +307,8 @@ void Engine::render() {
     launchTunnelLeft->draw();
     bumper->setUniforms();
     bumper->draw();
+    bumper2->setUniforms();
+    bumper2->draw();
     ball->setUniforms();
     ball->draw();
     ramp->setUniforms();
