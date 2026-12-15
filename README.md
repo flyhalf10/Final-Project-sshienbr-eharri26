@@ -21,6 +21,8 @@ Flipper Rotation:\
 https://www.geeksforgeeks.org/dsa/basic-transformations-opengl/
 https://learnopengl.com/Getting-started/Transformations
 
+Kavan, L. (2003). Rigid body collision response. Proceedings of the 7th Central European Seminar on Computer Graphics (CESCG 2003). https://old.cescg.org/CESCG-2003/LKavan/index.html
+
 ### Points Earned
 Based off the proposed rubric, our project should have earned 155 points. Many items from the proposed rubric are present in our demo.
 
