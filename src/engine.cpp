@@ -16,7 +16,7 @@ const color cyan (0, 1, 1);
 enum state {start, play, over};
 state screen = start;
 
-const float GRAVITY = 500.0f;
+const float GRAVITY = 900.0f;
 const int PHYSICS_STEPS = 8;
 const float MAX_FRAME_TIME = 1.0f / 30.0f;
 
@@ -28,7 +28,7 @@ const float FLIPPER_ANGLE = 30.0f;
 const float FLIPPER_THICKNESS = 13.0f;
 
 const float LAUNCH_VELOCITY_X = 0.0f;
-const float LAUNCH_VELOCITY_Y = 1000.0f;
+const float LAUNCH_VELOCITY_Y = 2000.0f;
 
 const float GATE_SPEED = 80.0f;  // pixels per second
 
@@ -260,8 +260,7 @@ void Engine::update() {
         bounceLine(*ball, vec2(width / 6 - 50, 58), vec2(10, 200), TUNNEL_BOUNCE, WALL_THICKNESS);
         bounceLine(*ball, vec2(width - 130, height), vec2(width, height - 90), RAMP_BOUNCE, RAMP_THICKNESS);
         bounceLine(*ball, funA, funB, TUNNEL_BOUNCE, rightFunnel->getSize().x);
-
-
+        
 
         bounceBox(*ball, gate->getPos(), gate->getSize(), TUNNEL_BOUNCE);
         bounceBox(*ball, leftWall->getPos(), leftWall->getSize(), TUNNEL_BOUNCE);
